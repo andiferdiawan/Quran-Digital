@@ -7,6 +7,11 @@ DirectoryIndex index.html
   RewriteEngine On
   RewriteBase /
 
+  # Force HTTPS. This file replaces the parent public_html/.htaccess rewrite
+  # rules for this site, so the redirect has to live here too.
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
   # Serve real files as-is (assets, sitemap.xml, 200.html itself, ...)
   RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]
